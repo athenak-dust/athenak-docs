@@ -3,9 +3,8 @@ Dust Tests and Examples
 
 Every dust problem has its own built-in problem generator, selected with
 ``<problem>/pgen_name`` (see :doc:`problem_generators`). The input files are in
-``inputs/dust/``, ``inputs/dust_amr/``, ``inputs/hydro/`` and ``inputs/shearing_box/``;
-each starts with a comment that states the set-up, the quantity to compare, and the run
-time. Inputs marked † are run by a check script in ``tst/test_suite/dust/`` or
+``inputs/dust/``, ``inputs/dust_amr/``, ``inputs/hydro/`` and ``inputs/shearing_box/``,
+and each starts with a comment that describes the test. Inputs marked † are run by a check script in ``tst/test_suite/dust/`` or
 ``tst/test_suite/gravity/``.
 
 .. list-table::
@@ -144,7 +143,8 @@ Initial particle placement
 --------------------------
 
 In the dust problem generators, ``<problem>/cloud_root_random = true`` (the default with
-refinable clouds) places ``ppc_N`` parent particles per root cell over the whole box
-(``root_placement = random`` or ``lattice``, with ``random_seed``); on a refined mesh
-each parent is split exactly onto the MeshBlocks it overlaps. Uniform and refined runs
-therefore start from the same samples.
+refinable clouds; ``false`` for point particles) places ``ppc_N`` parent particles per
+root cell over the whole box (``root_placement = random`` or ``lattice``, with
+``random_seed``); on a refined mesh each parent is split exactly onto the MeshBlocks it
+overlaps. With the same root grid, placement and seed, uniform and refined runs start
+from the same samples.

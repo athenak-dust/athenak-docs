@@ -13,7 +13,7 @@ listed in :doc:`dust_examples`.
 
 The module works with non-relativistic hydrodynamics (not MHD) in 2D and 3D, with or
 without the :doc:`shearing_box`, and needs at least two ghost zones. Back-reaction requires
-an isothermal equation of state.
+an isothermal equation of state, and 3D runs require ``<time>/cfl_number <= 1/3``.
 
 Enabling dust
 -------------
@@ -33,8 +33,8 @@ block:
    <dust>
    coupling  = imex          # imex (default) or pc2
    nspecies  = 2
-   stokes_1  = 0.1           # Omega t_s of species 1
-   stokes_2  = 1.0
+   tau_s_1   = 0.1           # stopping time of species 1 (code time)
+   tau_s_2   = 1.0
    epsilon_1 = 0.5           # rho_d / rho_g of species 1
    epsilon_2 = 0.5
    ppc_1     = 4             # particles per cell of species 1
@@ -62,19 +62,20 @@ Species are numbered ``N = 1 .. nspecies``. All keys are in ``<dust>`` unless no
    * - Sampling
      - ``ppc_N``: particles of species ``N`` per root cell.
    * - Layer thickness
-     - ``<problem>/H_p_N``, ``H_p``, or ``H_p_min`` and ``H_p_max`` (stratified boxes).
+     - ``<problem>/H_p_N``, ``H_p``, or ``H_p_min`` and ``H_p_max`` (required in
+       stratified boxes).
    * - Power law
      - ``species_distribution = powerlaw``: ``tau_s_min``, ``tau_s_max`` (or
        ``stokes_min``, ``stokes_max``) spaced logarithmically, the total ``epsilon`` or
        ``Z`` split as :math:`t_s^q` with :math:`q` = ``mass_slope``, and
-       ``ppc_per_species``.
+       ``ppc_per_species`` (all required).
    * - Continuous
      - ``species_distribution = continuous``: :math:`dM/d\ln t_s \propto t_s^q` on the
        same range, sampled by Monte Carlo; every particle
        carries its own stopping time and ``nspecies`` is the number of bins.
        ``continuous_sampling = log_uniform`` (default; equal numbers per
        :math:`\ln t_s`) or ``equal_mass`` (equal-mass particles). 3D point particles on a
-       uniform mesh only.
+       uniform mesh with ``<problem>/cloud_root_random = true`` only.
 
 With ``Z_N``, ``column_normalization`` selects how the column is normalized: ``redraw``
 (default; the whole column mass is placed inside the box), ``full_profile`` (the Gaussian
@@ -108,15 +109,16 @@ With ``coupling = imex``, ``drag_solver`` selects the implicit solve:
      - Description
    * - ``dc1`` (default)
      - Cell-local solve plus one defect-correction sweep with the particles' own gather
-       and deposit; second order in time.
+       and deposit; second order in time for smooth, resolved drag.
    * - ``dc2``
      - Two sweeps: one more gather and deposit per stage, for a tighter coupled solution.
    * - ``local``
-     - Cell-local solve only: the cheapest, but first order in time with back-reaction.
-       The only choice for ``amr_pic = instant_switch`` on a refined mesh.
+     - Cell-local solve only: the cheapest, but it can reduce the accuracy to first order
+       in time with back-reaction. The only choice for ``amr_pic = instant_switch`` on a
+       refined mesh.
    * - ``pcg``
      - Iterative solve of the coupled system; a reference for point particles on a
-       uniform mesh.
+       uniform, periodic mesh.
 
 Other parameters
 ----------------
@@ -129,8 +131,8 @@ Other parameters
   ``particle_static`` (each particle keeps its own constant value; the default for a
   continuous distribution) or ``dynamic`` (per-particle values that the problem generator
   may change during the run).
-- ``stiff_thresh`` (default off): with ``pc2``, limits the time step to this value
-  divided by the largest drag feedback rate.
+- ``stiff_thresh`` (default off): with ``pc2`` and back-reaction, limits the next time
+  step to this value divided by the largest drag feedback rate.
 - ``particle_x3_bc``: ``outflow`` (default) or ``reflect`` (default at a reflecting gas
   wall) for dust at non-periodic x3 faces.
 
@@ -138,6 +140,8 @@ Other parameters
 
    A restart file stores every parameter, including run-time defaults. A changed code
    default therefore does not apply to a restarted run unless the key is given again.
+   When a restart changes ``coupling``, give ``<time>/integrator`` and ``drag_solver``
+   explicitly. The species table must not change.
 
 Outputs
 -------
@@ -149,8 +153,8 @@ Outputs
    * - Output
      - Content
    * - ``file_type = pbin``
-     - Every particle: position, velocity, mass, species, stopping time, cloud level and
-       64-bit tag, plus a table of the MeshBlocks and the full input in the header. One
+     - Every active particle: position, velocity, mass, species (from 0), stopping time,
+       cloud shape (level and lobes) and 64-bit tag, plus a table of the MeshBlocks and the full input in the header. One
        file per output time, written with MPI-IO. ``precision = single`` (default) or
        ``double``. Reader: ``vis/python/pbin.py``.
    * - ``file_type = phst``

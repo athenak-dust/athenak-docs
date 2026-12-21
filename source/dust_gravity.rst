@@ -57,20 +57,23 @@ Parameters
        time.
    * - ``gmres_restart``, ``coarse_phase_quantum``, ``phase_pattern_padding``
      - ``24``, ``1``, ``2``
-     - Solver constants (Krylov restart length; update step of the shear phase on the
-       coarse levels; padding of the sparsity pattern). Leave at the defaults.
+     - Solver constants (Krylov restart length; rounding of the shear phase on the
+       coarse levels; spare entries per matrix row for shear updates). Leave at the
+       defaults.
 
 Notes
 -----
 
-- The active MeshBlock dimensions must be powers of two.
+- Dust as a source or in ``kick`` requires 3D; gas-only gravity also runs in 2D.
+- The active MeshBlock dimensions must be powers of two. Non-periodic x3 boundaries of
+  the gas require ``vertical_bc = isolated``.
 - An ideal gas as a source is supported only on a single level, in a box periodic in
-  every direction; production runs are isothermal.
+  every direction without shear, with ``rk1``, ``rk2`` or ``rk3``; production runs are
+  isothermal.
 - ``variable = gravity`` writes the potential and the acceleration (``gravity_phi``,
   ``gravity_g1..3``).
-- With AMR, ``<mesh_refinement>/ncycle_check = 50`` is frequent enough and keeps the cost
-  of rebuilding the solver low. ``<dust>/amr_rho_units = roche`` gives the refinement
-  thresholds of :doc:`dust_amr` in units of the Roche density.
+- ``<dust>/amr_rho_units = roche`` gives the refinement thresholds of :doc:`dust_amr` in
+  units of the Roche density.
 - This solver is separate from the multigrid gravity selected by
   ``<hydro_srcterms>/self_gravity = true`` or ``<mhd_srcterms>/self_gravity = true``.
   Only one of the two can be used in a run; enabling both stops with a fatal error.
@@ -79,7 +82,7 @@ Switching self-gravity on at a restart
 --------------------------------------
 
 Self-gravity can be added when a run is restarted, by giving the new blocks in a small
-input file together with the restart file:
+input file together with the restart file (excerpt):
 
 .. code-block:: bash
 
@@ -95,11 +98,12 @@ input file together with the restart file:
 
    <mesh_refinement>
    num_levels   = 4                       # one more level for the collapse
-   ncycle_check = 50
+   ncycle_check = 50                      # cycles between refinement checks
 
    <dust>
    amr_rho_refine_levels = 64 256 5120
 
-Only the keys given change; everything else comes from the restart file. This is
-``inputs/dust_amr/si3d_strat_amr1280_selfgrav_restart.athinput``, which continues the
+Only the keys given change; everything else comes from the restart file. The full file,
+``inputs/dust_amr/si3d_strat_amr1280_selfgrav_restart.athinput``, also changes the output
+intervals and the resampling schedule; it continues the
 stratified streaming-instability run of :doc:`dust_examples`.

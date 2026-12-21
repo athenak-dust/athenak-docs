@@ -13,17 +13,19 @@ particle.
    refinable_mode = default           # default, careful_merge or split_only
 
 ``amr_pic = instant_switch`` keeps point particles instead, whose TSC kernel takes the
-cell size of the MeshBlock that owns them; it needs no further keys.
+cell size of the MeshBlock that owns them; it needs no further keys (with AMR in 2D it
+runs on one MPI rank only).
 
 Split, merge and resample
 -------------------------
 
-- **Split (S).** A cloud that enters a finer region is split into 3 children per
-  direction (9 in 2D, 27 in 3D) whose sum is exactly the parent, so the deposited density
-  and the drag do not change. Children inherit the parent's velocity.
+- **Split (S).** A cloud that enters a finer region is split into up to 3 children per
+  direction (9 in 2D, 27 in 3D) whose sum is exactly the parent. Children inherit the
+  parent's velocity, so the deposited mass and momentum do not change.
 - **Merge (G).** Where the mesh is coarse again, groups of fine clouds are merged into
   clouds of the coarser level. A group is merged only if the velocity error moves the
-  merged cloud by less than ``cloud_merge_alpha`` cells within a stopping time, and the
+  merged cloud by less than ``cloud_merge_alpha`` cells within a stopping time (at most
+  :math:`1/\Omega`), and the
   change of the deposited density in one pass stays below ``cloud_merge_budget``.
 - **Resample (R).** Where many clouds pile up (dense clumps, fine clouds left in a coarse
   region), the clouds of a small patch are replaced by fewer clouds with the same mass,
@@ -44,7 +46,7 @@ G and R run on a schedule; ``refinable_mode`` selects which stages are active:
      - Nonlinear runs on adaptive meshes.
    * - ``careful_merge``
      - S + G + R with quiet-state protections, plus the exact re-merge of unmoved
-       families
+       families (not in a 3D shearing box)
      - Linear tests and quiet states.
    * - ``split_only``
      - S only
@@ -52,8 +54,8 @@ G and R run on a schedule; ``refinable_mode`` selects which stages are active:
 
 .. note::
 
-   ``default`` damps small linear modes; use ``careful_merge`` or ``split_only`` for
-   linear tests.
+   ``default`` can disturb weak linear modes; use ``careful_merge`` or ``split_only``
+   for linear tests.
 
 Refinement on dust density
 --------------------------
@@ -99,8 +101,10 @@ explicitly overrides the preset, and the resolved set is printed at start-up.
      - Growth of the thresholds per level.
    * - ``amr_rho_refine_levels``
      - (none)
-     - Explicit refinement thresholds per level, e.g. ``64 256 5120``, instead of the
-       factor; starts with ``amr_rho_refine``.
+     - Explicit, increasing refinement thresholds, one per refined level (e.g.
+       ``64 256 5120``), instead of the factor; starts with ``amr_rho_refine``. A block
+       coarsens below ``derefine/refine`` times the threshold of the level below. Not
+       with ``roche`` units.
    * - ``amr_rho_buffer``
      - ``2``
      - Buffer cells around dense cells.
@@ -122,7 +126,8 @@ explicitly overrides the preset, and the resolved set is printed at start-up.
      - Makes the G budget relative to the local structure (``1`` in ``careful_merge``).
    * - ``cloud_merge_stencil`` (P)
      - off
-     - Exact re-merge of complete, unmoved families (on in ``careful_merge``).
+     - Exact re-merge of complete, unmoved families (on in ``careful_merge``; not
+       available in a 3D shearing box).
    * - ``cloud_merge_dt_omega`` or ``cloud_merge_interval`` (P)
      - ``0.25`` or ``10``
      - G every ``dt_omega``:math:`/\Omega` (the default in a shearing box) or every N

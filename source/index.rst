@@ -43,6 +43,7 @@ AMR framework and Physics solvers.
    uniform_mesh
    smr
    amr
+   dust_amr
    cyclic_zoom
    problem_generators
 
@@ -60,6 +61,9 @@ AMR framework and Physics solvers.
    dyngrmhd
    dyngrmhd_eos
    particles
+   dust
+   dust_gravity
+   dust_examples
 
 .. toctree::
    :caption: Other Features

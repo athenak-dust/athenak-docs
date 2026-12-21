@@ -12,6 +12,9 @@ is primarily useful as the scaffolding for particle-based physics and for tracer
 
 Particles require a 2D or 3D mesh (1D is not supported).
 
+Dust particles coupled to the gas by drag (``particle_type = dust``) are described in
+:doc:`dust`.
+
 Inputs
 ------
 

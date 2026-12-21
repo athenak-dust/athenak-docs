@@ -63,6 +63,12 @@ is:
    * - ``trk``
      - Tracked-particle output
      - Time series for individually tracked particles.
+   * - ``pbin``
+     - Particle binary dump
+     - All dust particles, written with MPI-IO. See :doc:`dust`.
+   * - ``phst``
+     - Particle history
+     - Global reductions over the dust particles; ASCII. See :doc:`dust`.
    * - ``log``
      - Event log
      - Runtime event log.

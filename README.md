@@ -5,7 +5,9 @@ built with the help of AI using [Sphinx](https://www.sphinx-doc.org/) and the
 [Furo](https://pradyunsg.me/furo/) theme. This site is intended to replace the
 project's GitHub wiki.
 
-The published site is hosted on GitHub Pages:
+This fork adds the pages of the dust module (the `dust` branch of
+[athenak-dust/athenak](https://github.com/athenak-dust/athenak)). Its site is hosted on
+GitHub Pages: <https://athenak-dust.github.io/athenak-docs/>; the upstream site is
 <https://ias-astrophysics.github.io/athenak-docs/>.
 
 ## Building locally

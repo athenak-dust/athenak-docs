@@ -9,6 +9,9 @@ back-reaction on the gas. The particles are point particles (TSC deposit) on a u
 and *refinable clouds* on statically or adaptively refined meshes (see :doc:`dust_amr`).
 Several species, power-law and continuous size distributions are supported, and the dust
 and the gas can be self-gravitating (see :doc:`dust_gravity`).
+The dust module is in the ``dust`` branch of
+`athenak-dust/athenak <https://github.com/athenak-dust/athenak>`_ (synced with upstream
+main); it is not yet part of the upstream repository.
 
 The module works with non-relativistic hydrodynamics (not MHD) in 2D and 3D, with or
 without the :doc:`shearing_box`, and needs at least two ghost zones. Back-reaction requires

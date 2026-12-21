@@ -63,7 +63,6 @@ AMR framework and Physics solvers.
    particles
    dust
    dust_gravity
-   dust_examples
 
 .. toctree::
    :caption: Other Features

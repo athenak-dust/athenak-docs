@@ -57,6 +57,20 @@ The problem generators dispatched in ``src/pgen/pgen.cpp`` are:
 - ``z4c_boosted_puncture``
 - ``z4c_linear_wave``
 
+The dust module (see :doc:`dust`) adds:
+
+- ``dust_damping`` — drag damping of dust in uniform gas
+- ``dusty_wave`` — damped dusty sound wave
+- ``dust_nsh`` — multi-species drift equilibrium
+- ``dust_gas_shwave`` — shearing wave of gas and dust
+- ``streaming_linear``, ``streaming_linear_multi`` — linear streaming instability, one
+  and several species
+- ``dust_si_unstrat``, ``dust_si_strat`` — streaming instability in the unstratified and
+  stratified shearing box
+- ``dust_damping_amr``, ``dusty_wave_amr`` — drag damping and dusty wave on refined meshes
+- ``dust_freefall``, ``dust_jeans``, ``dust_sg_shwave`` — self-gravity tests with dust
+- ``self_gravity_wave`` — self-gravity tests with gas
+
 In addition, two pre-defined unit-test problem generators are built in by default:
 
 - ``eos_compose`` — exercises the tabulated (CompOSE) equation-of-state machinery.

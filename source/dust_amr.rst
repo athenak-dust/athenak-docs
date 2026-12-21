@@ -161,3 +161,20 @@ Notes
 - ``max_nmb_per_rank`` is preallocated: set it close to the number of MeshBlocks the run
   can reach, not far above.
 - A continuous size distribution cannot be used with refinable clouds.
+- In the dust problem generators, ``<problem>/cloud_root_random = true`` (the default with
+  refinable clouds) places ``ppc_N`` parent particles per root cell
+  (``root_placement = random`` or ``lattice``), and each parent is split onto the
+  MeshBlocks it overlaps. With the same root grid, placement and ``random_seed``, uniform
+  and refined runs start from the same samples.
+
+Examples
+--------
+
+- ``inputs/dust_amr/ba2d_amr.athinput``: 2D streaming instability, run BA of Bai & Stone
+  (2010), with five AMR levels refined on the dust density.
+- ``inputs/dust/cloud_imex3d_wave.athinput``: 3D damped dusty wave with ``imex``, uniform
+  or with a refined region.
+- ``inputs/dust_amr/nsh2d_sched_amr.athinput``: three-species drift equilibrium
+  (Nakagawa et al. 1986) with a region that is refined and coarsened.
+- ``inputs/shearing_box/hydro_shwave_amr.athinput``: gas-only shearing wave (Johnson &
+  Gammie 2005) in a 3D shearing box with AMR.

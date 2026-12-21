@@ -58,8 +58,7 @@ Parameters
    * - ``gmres_restart``, ``coarse_phase_quantum``, ``phase_pattern_padding``
      - ``24``, ``1``, ``2``
      - Solver constants (Krylov restart length; rounding of the shear phase on the
-       coarse levels; spare entries per matrix row for shear updates). Leave at the
-       defaults.
+       coarse levels; spare entries per matrix row for shear updates).
 
 Notes
 -----
@@ -105,5 +104,16 @@ input file together with the restart file (excerpt):
 
 Only the keys given change; everything else comes from the restart file. The full file,
 ``inputs/dust_amr/si3d_strat_amr1280_selfgrav_restart.athinput``, also changes the output
-intervals and the resampling schedule; it continues the
-stratified streaming-instability run of :doc:`dust_examples`.
+intervals and the resampling schedule; it continues
+``inputs/dust_amr/si3d_strat_amr1280.athinput``.
+
+Examples
+--------
+
+- ``inputs/dust_amr/dust_jeans_u128.athinput``: linear Jeans mode of gas and dust coupled
+  by drag.
+- ``inputs/dust_amr/dust_freefall_amr.athinput``: collapse of a cold dust sphere with AMR.
+- ``inputs/dust_amr/dust_sg_shwave_u64.athinput``: self-gravitating shearing wave of dust
+  (Johansen et al. 2007).
+- ``inputs/hydro/self_gravity_shear_amr.athinput``: self-gravitating shearing wave of gas
+  with AMR.

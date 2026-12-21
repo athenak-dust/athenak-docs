@@ -8,8 +8,7 @@ The dust module evolves Lagrangian dust particles coupled to the gas by drag, wi
 back-reaction on the gas. The particles are point particles (TSC deposit) on a uniform mesh
 and *refinable clouds* on statically or adaptively refined meshes (see :doc:`dust_amr`).
 Several species, power-law and continuous size distributions are supported, and the dust
-and the gas can be self-gravitating (see :doc:`dust_gravity`). Ready-to-run tests are
-listed in :doc:`dust_examples`.
+and the gas can be self-gravitating (see :doc:`dust_gravity`).
 
 The module works with non-relativistic hydrodynamics (not MHD) in 2D and 3D, with or
 without the :doc:`shearing_box`, and needs at least two ghost zones. Back-reaction requires
@@ -120,6 +119,10 @@ With ``coupling = imex``, ``drag_solver`` selects the implicit solve:
      - Iterative solve of the coupled system; a reference for point particles on a
        uniform, periodic mesh.
 
+As a guide to the cost: in a 3D AMR run with refinable clouds and self-gravity, a time
+step with ``dc1`` cost about 1.3 times one with ``local``, and ``dc2`` about 1.2 times
+``dc1``. The ratio depends on the share of the drag update in the step.
+
 Other parameters
 ----------------
 
@@ -172,3 +175,20 @@ Outputs
 The dust fields are deposited with the run's own particle shapes, and are ordinary
 variables in ``bin`` files (see :doc:`analysis`). ``precision = double`` writes float64
 mesh fields.
+
+Examples
+--------
+
+Each input file starts with a comment that describes the test.
+
+- ``inputs/dust/dust_damping.athinput``: drag damping of several species in gas at rest
+  (Krapp et al. 2024).
+- ``inputs/dust/dusty_wave.athinput``: damped dusty sound wave (Laibe & Price 2011).
+- ``inputs/dust/streaming_linA.athinput``: linear streaming-instability mode linA of
+  Youdin & Johansen (2007); ``streaming_linB`` to ``linD`` are the other modes.
+- ``inputs/dust_amr/si3d_strat_amr1280.athinput``: 3D stratified streaming instability
+  with AMR.
+
+.. code-block:: bash
+
+   ./build/src/athena -i inputs/dust/dusty_wave.athinput -d run

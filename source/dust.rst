@@ -59,7 +59,8 @@ Species are numbered ``N = 1 .. nspecies``. All keys are in ``<dust>`` unless no
      - ``epsilon_N`` (:math:`\rho_d/\rho_g`; the midplane ratio in a stratified box) or
        ``Z_N`` (column ratio :math:`\Sigma_d/\Sigma_g`; stratified 3D only).
    * - Sampling
-     - ``ppc_N``: particles of species ``N`` per root cell.
+     - ``ppc_N``: particles of species ``N`` per root cell (an integer;
+       ``<particles>/ppc`` is not used for dust).
    * - Layer thickness
      - ``<problem>/H_p_N``, ``H_p``, or ``H_p_min`` and ``H_p_max`` (required in
        stratified boxes).
@@ -138,6 +139,9 @@ Other parameters
   step to this value divided by the largest drag feedback rate.
 - ``particle_x3_bc``: ``outflow`` (default) or ``reflect`` (default at a reflecting gas
   wall) for dust at non-periodic x3 faces.
+- ``compensated_push`` (default ``false``): compensated (Kahan) summation of the particle
+  position update, at the cost of six more reals per particle; useful for linear tests,
+  where rounding errors of the positions otherwise accumulate.
 
 .. note::
 
@@ -171,6 +175,9 @@ Outputs
      - ``dust_total_rho`` and ``dust_total_mom1..3`` alone.
    * - ``variable = dust_species``
      - ``dust_sN_rho`` and ``dust_sN_mom1..3`` for every species.
+   * - ``file_type = vtk``, ``vtk_dbl = true``
+     - float64 mesh fields in ``vtk`` output (float32 is the default), for perturbations
+       below float32 precision.
 
 The dust fields are deposited with the run's own particle shapes, and are ordinary
 variables in ``bin`` files (see :doc:`analysis`). ``precision = double`` writes float64
@@ -187,7 +194,7 @@ Each input file starts with a comment that describes the test.
 - ``inputs/dust/streaming_linA.athinput``: linear streaming-instability mode linA of
   Youdin & Johansen (2007); ``streaming_linB`` to ``linD`` are the other modes.
 - ``inputs/dust_amr/si3d_strat_amr1280.athinput``: 3D stratified streaming instability
-  with AMR.
+  with AMR, set up like a run of Li, Youdin & Simon (2018).
 
 .. code-block:: bash
 

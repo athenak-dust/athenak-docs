@@ -91,7 +91,8 @@ explicitly overrides the preset, and the resolved set is printed at start-up.
    * - ``amr_rho_units``
      - ``code``
      - Thresholds in code units, in units of the mean dust density (``mean``), or of the
-       Roche density :math:`9\Omega^2/4\pi G` (``roche``).
+       Roche density :math:`9\Omega^2/4\pi G` (``roche``; needs
+       ``<shearing_box>/omega0`` and ``<gravity>/four_pi_G``).
    * - ``amr_rho_refine``, ``amr_rho_derefine``
      - (required)
      - Refine a level-:math:`l` block at ``refine`` :math:`\times f^l`, coarsen it below
@@ -103,8 +104,7 @@ explicitly overrides the preset, and the resolved set is printed at start-up.
      - (none)
      - Explicit, increasing refinement thresholds, one per refined level (e.g.
        ``64 256 5120``), instead of the factor; starts with ``amr_rho_refine``. A block
-       coarsens below ``derefine/refine`` times the threshold of the level below. Not
-       with ``roche`` units.
+       coarsens below ``derefine/refine`` times the threshold of the level below.
    * - ``amr_rho_buffer``
      - ``2``
      - Buffer cells around dense cells.
@@ -151,7 +151,8 @@ explicitly overrides the preset, and the resolved set is printed at start-up.
        ``cloud_resample_dt`` gives the interval in code time instead.
    * - ``cloud_resample_schedule_reset``
      - ``false``
-     - ``true`` lets a restart change the R schedule stored in the restart file.
+     - ``true`` lets a restart change the R schedule; otherwise the plan stored in the
+       restart file stays.
 
 Notes
 -----

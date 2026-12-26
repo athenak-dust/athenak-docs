@@ -115,10 +115,11 @@ With ``coupling = imex``, ``drag_solver`` selects the implicit solve:
        and deposit; second order in time for smooth, resolved drag.
    * - ``dc2``
      - Two sweeps: one more gather and deposit per stage, for a tighter coupled solution.
+       Recommended for dense, self-gravitating clumps whose stopping time is comparable to
+       or shorter than their dynamical time, where it reduces the error of the drag solve.
    * - ``local``
      - Cell-local solve only: the cheapest, but it can reduce the accuracy to first order
-       in time with back-reaction. The only choice for ``amr_pic = instant_switch`` on a
-       refined mesh.
+       in time with back-reaction.
    * - ``pcg``
      - Iterative solve of the coupled system; a reference for point particles on a
        uniform, periodic mesh.

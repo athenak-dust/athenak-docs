@@ -133,7 +133,8 @@ Other parameters
 
 - ``back_reaction`` (default ``true``): the dust drags the gas.
 - ``deposit`` (default ``tsc``): particle–mesh scheme of point particles; ``ngp``,
-  ``cic`` or ``tsc``.
+  ``cic`` or ``tsc``. Only ``tsc`` is supported with refinable clouds and with
+  self-gravity, and it is the only one tested on refined meshes.
 - ``dt_cfl`` (default ``0.5``): CFL number of the particle motion.
 - ``stopping_time_mode``: ``species_fixed`` (default; one stopping time per species),
   ``particle_static`` (each particle keeps its own constant value; the default for a

@@ -64,13 +64,14 @@ Notes
 -----
 
 - Dust as a source or in ``kick`` requires 3D; gas-only gravity also runs in 2D.
-- The active MeshBlock dimensions must be powers of two. Non-periodic x3 boundaries of
-  the gas require ``vertical_bc = isolated``.
-- With ``vertical_bc = isolated`` the number of root cells in each direction must be a
-  multiple of 8. For best performance, powers of two or :math:`3\times2^k` are strongly
-  recommended; :math:`5\times2^k` works but is somewhat slower. Keep the largest common
-  power-of-two factor of the three numbers large (at least 32 or 64): a small one adds many
-  cells to the vacuum zones above and below the box.
+- The active MeshBlock dimensions must be powers of two (at least 8 with
+  ``vertical_bc = isolated``). Non-periodic x3 boundaries of the gas require
+  ``vertical_bc = isolated``.
+- The root grid can have any number of MeshBlocks in each direction. For best performance,
+  root cell numbers that are powers of two or :math:`3\times2^k` are strongly recommended;
+  :math:`5\times2^k` works but is somewhat slower. Keep the largest common power-of-two
+  factor of the three numbers large (at least 32 or 64): a small one adds many cells to the
+  vacuum zones above and below the box.
 - An ideal gas as a source is supported only on a single level, in a box periodic in
   every direction without shear, with ``rk1``, ``rk2`` or ``rk3``; production runs are
   isothermal.
